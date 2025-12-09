@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carta secreta</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: white; 
+      overflow-x: hidden;
+    }
+    .screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;        /* Siempre ocupa toda la altura de la pantalla */
+      text-align: center;
+      flex-direction: column;
+      padding: 10px;            /* Evita que se pegue a los bordes de la ventana */
+      box-sizing: border-box;
+    }
+    .active {
+      display: flex;
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+    .key {
+      background-color: white;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      font-size: 20px;
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 4px 4px 8px rgba(0,0,0,0.1);
+    }
+    .key:hover {
+      background-color: #f0f0f0;
+      transform: translateY(-3px);
+    }
+    .input-display {
+      font-size: 24px;
+      margin-top: 20px;
+      letter-spacing: 8px;
+    }
+    .notepad {
+      background-color: #ffffff;
+      border: 3px solid #000000;
+      padding: 30px 25px;       /* Espacio interno */
+      border-radius: 20px;
+      width: 90%;               /* Se adapta al 90% del ancho de la pantalla */
+      max-width: 500px;         /* No se hace gigante en pantallas grandes */
+      min-width: 280px;         /* Evita que se achique demasiado en móviles */
+      margin: 20px auto;        /* Centra horizontalmente */
+      text-align: left;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      line-height: 1.8;         /* Separación de líneas cómoda */
+      box-shadow: 8px 8px 15px rgba(0,0,0,0.2);
+      overflow-wrap: break-word; /* Evita que el texto se salga */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;  /* Centra verticalmente contenido interno */
+    }
+
+    .notepad h3 {
+      margin-top: 0;
+    }
+    .btn-container {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+    }
+    .btn {
+      background-color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 4px 4px 8px rgba(0,0,0,0.15);
+      transition: all 0.2s ease;
+    }
+    .btn:hover {
+      background-color: #ded8d8;
+      transform: translateY(-2px);
+    }
+    .img-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+    .img-page img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 15px;
+      box-shadow: 4px 4px 10px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+<!-- Pantalla de contraseña -->
+<div id="passwordScreen" class="screen active">
+  <h2>🔒 Ingresa la contraseña</h2>
+  <div class="input-display" id="inputDisplay">••••</div>
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <button class="key" onclick="checkPassword()">✔</button>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <button class="key" onclick="deleteLast()">⌫</button>
+  </div>
+</div>
+<div id="notepadScreen" class="screen">
+  <!-- Página 1 -->
+<div class="notepad" id="page1">
+  <h3>De: Luis</h3>
+  <h3>Para: Laura</h3>
+  <h4>Si estás leyendo esto...</h4>
+  <p>Si estás leyendo esto es porque me decidí a aclarar mis intenciones contigo. Sea cual sea la respuesta que me hayas dado, igualmente esta carta estaba destinada para ti.</p>
+  <p>Laura... Si no me salieron las palabras para decírtelo, mi salida nefasta a esa realidad es la escritura. ¿Por qué? Porque en tus ojos me pierdo, y en el opaco de tus ojeras me hundo entre signos agónicos y gritos callados que hunden mi mente en un mar de compasión y duda.</p>
+  <p>Bueno, eso fue mucho poema, jajaja, lo admito, pero es la mejor manera de describir cómo me siento mirándote, mirándote hablar de mil temas, uno tan profundo e interesante como el otro. Por ti, soy el mejor testigo de tus pensamientos y tumba de tus lágrimas.</p>
+  <p>Tan diminuto el momento y tan estrecho el espacio. Podría estar flotando en el universo contigo y aun así sentirme en casa. Quizá es lo que te gusta llamar vibra, incesante y codiciosa rodeando nuestras auras. Y es que te dije que me cuesta escuchar, soy muy sordo; tú llevas el privilegio de que mis sentidos luchan por oír una palabra tuya, burlando al mundo solo para entenderte.</p>
+  <p>Quizá una palabra tan extraña como común que describe mi palpitante sentir y mi conexión con tu pensar sea <strong>la originalidad</strong>.</p>
+  <div class="btn-container">
+    <button class="btn" onclick="goBack()">⬅ Inicio</button>
+    <button class="btn" onclick="nextPage(2)">➡ Siguiente</button>
+  </div>
+</div>
+<div class="notepad" id="page2" style="display:none; text-align:center;">
+  <img src="https://i.pinimg.com/736x/d9/73/49/d97349abdde1f5845d725400cbd8774e.jpg" alt="Foto especial" style="width:90%; max-width:350px; border-radius:15px; box-shadow:4px 4px 10px rgba(0,0,0,0.2); margin-bottom:15px;">
+  <p style="text-align:justify;">
+    <h1>La originalidad</h1>
+    Una vez me preguntaste cómo te describiría con lo poco que te conozco; realmente, la pregunta rebotó en mi cabeza un par de veces. 
+    Todas me llevaban a pensar: "Realmente no lo sé, pero siento que es la persona más original que he conocido".
+    <br><br>
+    ¿Original? ¿Qué significa eso? Significa que conocerte no es un viaje al mismo lugar, es un viaje nuevo, desconocido, emocionante. 
+    Qué raro que yo lo diga, ¿no? Jamás he viajado, jajaja.
+    <br><br>
+    Pero si viajar es tan bonito como conocerte a ti, créeme que viajaría a cada rincón del mundo.
+    Antes de ir con la siguiente parte, quiero darte las gracias, porque contigo realmente, aunque en poco tiempo, 
+    el ruido a mi alrededor se disipó y pude tener paz y claridad, como si el mundo callara... 
+    como volar tan alto donde no se escuche nada más que el cielo con su ímpetu... <strong>como un ave</strong>.
+  </p>
+  <div class="btn-container">
+    <button class="btn" onclick="prevPage(1)">⬅ Anterior</button>
+    <button class="btn" onclick="nextPage(3)">➡ Siguiente</button>
+  </div>
+</div>
+
+<div class="notepad" id="page3" style="display:none; text-align:center;">
+  <img src="https://i.pinimg.com/736x/b2/11/31/b21131a2c962ad43eebb38fe5b7d16d6.jpg" alt="Foto especial" style="width:90%; max-width:350px; border-radius:15px; box-shadow:4px 4px 10px rgba(0,0,0,0.2); margin-bottom:15px;">
+  <p style="text-align:justify;">
+    <h1>Como un ave</h1>
+    En lo corto y escaso de mi experiencia he presenciado muchas maneras de amar, una tan válida como la otra. 
+    ¿Por qué? Porque yo considero que el amor no tiene una sola forma; no existe un manual de cómo amar, al menos no uno que refleje realmente el sentimiento.
+    <br><br>
+    Para mí, amar siempre fue una palabra muy fuerte, muy lejana, hasta que me di cuenta de que amar está en todo. 
+    Yo amo a mis padres, amo mi vida, amo a las aves... ¿por qué a las aves? Tú me lo dijiste una vez: ellas vuelan aunque no estén hechas para volar; nosotros amamos aunque no estemos hechos para amar.
+    <br><br>
+    Siempre me gustó ver volar a las aves. Algunas vuelan separadas, otras unidas... El amor es así para mí. 
+    Yo amo mucho, pero hay una diferencia entre ver volar otras aves y querer volar al lado de otra ave. 
+    Eso describe exactamente el momento en el que me di cuenta de que quería volar a tu lado.
+    <br><br>
+    Te lo dije una vez: no me gusta la idea de que el amor sean cadenas o limitantes. 
+    El amor es elegirse una y otra vez, porque ambos volamos, pero elegimos volar <strong>el uno al lado del otro</strong>.
+  </p>
+  <div class="btn-container">
+    <button class="btn" onclick="prevPage(2)">⬅ Anterior</button>
+    <button class="btn" onclick="nextPage(4)">➡ Siguiente</button>
+  </div>
+</div>
+
+<div class="notepad" id="page4" style="display:none; text-align:center;">
+  <img src="https://i.pinimg.com/736x/87/3f/77/873f7750ecb6010becf9b680da03d71a.jpg" alt="Foto especial" style="width:90%; max-width:350px; border-radius:15px; box-shadow:4px 4px 10px rgba(0,0,0,0.2); margin-bottom:15px;">
+  <p style="text-align:justify;">
+    <h1>El uno al lado del otro</h1>
+    Laura, quiero que sepas que esta carta y este sentimiento mío hacia ti vienen desde el amor que estoy dispuesto a dar. 
+    No me debes nada; yo elegí amarte y quizá siga eligiendo hacerlo...
+    <br><br>
+    Lo importante para mí es que estés bien, y por eso hice esta carta. Independientemente de cuál haya sido tu respuesta, 
+    quiero que sepas que eres un lucero en mi vida. Gracias a ti aprendí y perdoné muchas cosas.
+    <br><br>
+    Para terminar esta carta hacia ti, quiero compartirte una canción, una que para mí siempre llevará tu nombre, 
+    porque un día simplemente desperté con el ritmo en la mente y no paré hasta encontrarla.
+    <br><br>
+    Es casi como si Dios me hubiera mandado el ritmo, porque es lo que pienso: pienso que Dios me hizo conocerte 
+    y siempre estaré agradecido de eso.
+  </p>
+  <div class="btn-container">
+    <button class="btn" onclick="prevPage(3)">⬅ Anterior</button>
+    <button class="btn" onclick="nextPage(5)">➡ Canción</button>
+  </div>
+</div>
+
+<!-- Página 5: Música -->
+<div class="notepad" id="page5" style="display:none; text-align:center;">
+
+  <!-- Disco giratorio (espacio para imagen) -->
+  <div id="discContainer" style="margin: 20px auto; width: 200px; height: 200px; border-radius: 50%; background-size: cover; background-position: center; background-image: url('https://i.pinimg.com/1200x/fb/c3/69/fbc3693c6f5653ab641b75abae2ed2e9.jpg'); background-color: #f0f0f0; display: flex; align-items: center; justify-content: center; box-shadow: 4px 4px 10px rgba(0,0,0,0.2);">
+  </div>
+
+  <!-- Botón para reproducir/pausar -->
+  <button class="btn" id="musicBtn">▶️ Reproducir Música</button>
+
+  <!-- Audio (puedes reemplazar el link por tu canción) -->
+<audio id="audioPlayer">
+    <source src="cancion.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+</audio>
+
+
+  <div class="btn-container" style="margin-top: 30px;">
+    <button class="btn" onclick="prevPage(4)">⬅ Anterior</button>
+    <button class="btn" onclick="goBack()">⬅ Inicio</button>
+  </div>
+</div>
+
+<script>
+  const musicBtn = document.getElementById('musicBtn');
+  const audioPlayer = document.getElementById('audioPlayer');
+  const disc = document.getElementById('discContainer');
+
+  let isPlaying = false;
+
+  musicBtn.addEventListener('click', () => {
+    if (!isPlaying) {
+      audioPlayer.play();
+      musicBtn.textContent = "⏸️ Pausar Música";
+      disc.style.animation = "spin 5s linear infinite";
+    } else {
+      audioPlayer.pause();
+      musicBtn.textContent = "▶️ Reproducir Música";
+      disc.style.animation = "none";
+    }
+    isPlaying = !isPlaying;
+  });
+
+  // Animación del disco girando
+  const style = document.createElement('style');
+  style.innerHTML = `
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  `;
+  document.head.appendChild(style);
+</script>
+<style>
+.carousel {
+  position: relative;
+  width: 90%;
+  max-width: 500px;
+  margin: 20px auto;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+.carousel-track {
+  display: flex;
+  transition: transform 0.6s ease-in-out;
+  width: 100%;
+}
+.carousel-track img {
+  width: 100%;
+  border-radius: 15px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  font-size: 1.5em;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 50%;
+}
+.carousel-btn:hover {
+  background-color: rgba(0,0,0,0.8);
+}
+.carousel-btn.prev { left: 10px; }
+.carousel-btn.next { right: 10px; }
+</style>
+<script>
+let currentSlide = 0;
+function moveSlide(direction) {
+  const track = document.getElementById('carouselTrack');
+  const slides = track.children.length;
+  currentSlide += direction;
+  if (currentSlide < 0) currentSlide = slides - 1;
+  if (currentSlide >= slides) currentSlide = 0;
+  track.style.transform = `translateX(-${currentSlide * 100}%)`;
+}
+</script>
+</div>
+<script>
+  const correctPassword = '0511';
+  let input = '';
+  function enterDigit(digit) {
+    if (input.length < 4) {
+      input += digit;
+      updateDisplay();
+    }
+  }
+  function deleteLast() {
+    input = input.slice(0, -1);
+    updateDisplay();
+  }
+  function updateDisplay() {
+    document.getElementById('inputDisplay').textContent = input.padEnd(4, '•');
+  }
+  function checkPassword() {
+    if (input.length === 4) {
+      if (input === correctPassword) {
+        document.getElementById('passwordScreen').classList.remove('active');
+        document.getElementById('notepadScreen').classList.add('active');
+        showPage(1);
+      } else {
+        alert('Contraseña incorrecta, intenta de nuevo');
+        input = '';
+        updateDisplay();
+      }
+    } else {
+      alert('Debes ingresar los 4 dígitos.');
+    }
+  }
+  function goBack() {
+    document.getElementById('notepadScreen').classList.remove('active');
+    document.getElementById('passwordScreen').classList.add('active');
+    input = '';
+    updateDisplay();
+  }
+  // Control de páginas
+  function showPage(n) {
+    const pages = document.querySelectorAll('.notepad');
+    pages.forEach(p => p.style.display = 'none');
+    document.getElementById('page' + n).style.display = 'block';
+  }
+  function nextPage(n) {
+    showPage(n);
+  }
+  function prevPage(n) {
+    showPage(n);
+  }
+</script>
+</body>
+</html>
